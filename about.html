@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2a">
+  <meta name="description" content="Discover ARCHBUILD by Faiz & Associates, our approach to architecture, planning, design and construction.">
+  <title>About Us | ARCHBUILD — By Faiz & Associates</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --navy: #101b2a;
+      --deep: #0b1420;
+      --gold: #c5a36a;
+      --gold-light: #e1c795;
+      --ivory: #f5f2eb;
+      --muted: #aab2bc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .announcement {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 9px;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .header {
+      position: absolute;
+      top: 33px;
+      left: 0;
+      width: 100%;
+      z-index: 20;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+    }
+
+    .brand-name {
+      font-family: "Manrope", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 4px;
+    }
+
+    .brand-sub {
+      display: block;
+      color: var(--gold-light);
+      font-size: 9px;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    .nav { display: flex; align-items: center; gap: 27px; }
+
+    .nav a { font-size: 12px; color: rgba(255,255,255,.85); }
+    .nav a:hover { color: var(--gold-light); }
+
+    .nav .nav-cta {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 13px 18px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.5);
+      color: white;
+      width: 44px;
+      height: 44px;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    .page-hero {
+      min-height: 570px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--navy);
+      color: white;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8,17,28,.94), rgba(8,17,28,.48)),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center/cover;
+      animation: heroZoom 14s ease-out both;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.09); }
+      to { transform: scale(1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 145px 9% 80px;
+      max-width: 850px;
+      animation: enter .9s ease both;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .hero-content h1 {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: clamp(55px, 8vw, 95px);
+      line-height: 1.05;
+    }
+
+    .hero-content h1 span {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-content p {
+      max-width: 560px;
+      color: rgba(255,255,255,.74);
+      line-height: 1.9;
+      font-size: 14px;
+      margin-top: 25px;
+    }
+
+    .breadcrumb {
+      position: absolute;
+      bottom: 30px;
+      left: 9%;
+      color: rgba(255,255,255,.6);
+      font-size: 11px;
+      letter-spacing: 1px;
+      z-index: 2;
+    }
+
+    .breadcrumb span { color: var(--gold-light); }
+
+    .section {
+      padding: 105px 8%;
+    }
+
+    .label {
+      color: #a27f49;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 19px;
+    }
+
+    .heading {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 5vw, 64px);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 75px;
+      align-items: center;
+    }
+
+    .story-copy p {
+      color: #6c747d;
+      font-size: 14px;
+      line-height: 2;
+      margin-top: 23px;
+    }
+
+    .story-image {
+      position: relative;
+    }
+
+    .story-image img {
+      width: 100%;
+      height: 510px;
+      object-fit: cover;
+    }
+
+    .story-image::after {
+      content: "ARCHBUILD";
+      position: absolute;
+      bottom: -30px;
+      right: -20px;
+      color: rgba(197,163,106,.18);
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: clamp(35px, 5vw, 65px);
+      letter-spacing: 5px;
+      z-index: -1;
+    }
+
+    .dark-section {
+      background: var(--navy);
+      color: white;
+    }
+
+    .dark-section .label { color: var(--gold-light); }
+
+    .philosophy-heading {
+      max-width: 750px;
+      margin-bottom: 55px;
+    }
+
+    .philosophy-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 550px;
+      margin-top: 20px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,.17);
+      border-left: 1px solid rgba(255,255,255,.17);
+    }
+
+    .value-card {
+      padding: 35px 30px;
+      min-height: 220px;
+      border-right: 1px solid rgba(255,255,255,.17);
+      border-bottom: 1px solid rgba(255,255,255,.17);
+      transition: background .35s, transform .35s;
+    }
+
+    .value-card:hover {
+      background: #19283a;
+      transform: translateY(-4px);
+    }
+
+    .value-card span {
+      color: var(--gold);
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+    }
+
+    .value-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      font-weight: 500;
+      margin-top: 30px;
+    }
+
+    .value-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      margin-top: 12px;
+    }
+
+    .leader {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 85px;
+      align-items: center;
+    }
+
+    .leader-visual {
+      position: relative;
+      min-height: 510px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .leader-visual::before {
+      content: "F";
+      position: absolute;
+      font-family: "Playfair Display", serif;
+      font-size: 380px;
+      color: rgba(197,163,106,.12);
+      line-height: 1;
+    }
+
+    .leader-initial {
+      position: relative;
+      z-index: 1;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      width: 145px;
+      height: 145px;
+      display: grid;
+      place-items: center;
+      font-family: "Playfair Display", serif;
+      font-size: 80px;
+    }
+
+    .leader-copy .role {
+      color: #a27f49;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .leader-copy p {
+      color: #6c747d;
+      font-size: 14px;
+      line-height: 2;
+      margin-top: 22px;
+    }
+
+    .leader-name {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(40px, 5vw, 62px);
+      font-weight: 500;
+    }
+
+    .leader-name span { color: #a27f49; font-style: italic; }
+
+    .approach {
+      background: #eae6dc;
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      margin-top: 50px;
+    }
+
+    .approach-card {
+      border-top: 1px solid #c5a36a;
+      padding-top: 25px;
+    }
+
+    .approach-card span {
+      color: #a27f49;
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+    }
+
+    .approach-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      font-weight: 500;
+      margin-top: 23px;
+    }
+
+    .approach-card p {
+      color: #737a80;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-top: 12px;
+    }
+
+    .closing {
+      background: var(--navy);
+      color: white;
+      padding: 90px 8%;
+      text-align: center;
+    }
+
+    .closing h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 6vw, 68px);
+      font-weight: 500;
+      max-width: 850px;
+      margin: auto;
+      line-height: 1.2;
+    }
+
+    .closing h2 span {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .closing p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 530px;
+      margin: 20px auto 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 15px 23px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .3s ease;
+    }
+
+    .btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+    }
+
+    footer {
+      background: var(--deep);
+      color: white;
+      padding: 60px 8% 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 45px;
+      padding-bottom: 45px;
+    }
+
+    .footer-about p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      margin-top: 20px;
+      max-width: 340px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold-light);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin: 13px 0;
+    }
+
+    .footer-col a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 22px;
+      color: #89939e;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .nav { gap: 15px; }
+      .story, .leader { gap: 40px; }
+      .approach-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .header {
+        padding: 15px 5%;
+        backdrop-filter: blur(10px);
+        background: rgba(16,27,42,.2);
+      }
+
+      .brand-name { font-size: 17px; }
+      .menu-toggle { display: block; }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        padding: 18px 6% 25px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav.open { display: flex; }
+      .nav a { padding: 14px 0; }
+      .nav .nav-cta { text-align: center; margin-top: 10px; }
+
+      .page-hero { min-height: 530px; }
+      .hero-content { padding: 140px 7% 90px; }
+      .breadcrumb { left: 7%; }
+
+      .section { padding: 75px 7%; }
+      .story, .leader { grid-template-columns: 1fr; gap: 45px; }
+      .story-image img { height: 360px; }
+      .leader-visual { min-height: 350px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .value-card { min-height: auto; }
+      .approach-grid { grid-template-columns: 1fr 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-about { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
+    }
+
+    @media (max-width: 430px) {
+      .approach-grid, .footer-grid { grid-template-columns: 1fr; }
+      .footer-about { grid-column: auto; }
+      .hero-content h1 { font-size: 52px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    ARCHITECTURE · PLANNING · DESIGN · CONSTRUCTION
+  </div>
+
+  <header class="header">
+    <a href="index.html" class="brand" aria-label="ARCHBUILD home">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-name">ARCHBUILD</div>
+        <span class="brand-sub">BY FAIZ & ASSOCIATES</span>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projects</a>
+      <a href="planning.html">Planning & Design</a>
+      <a href="contact.html" class="nav-cta">Let's Talk ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="hero-content">
+        <div class="eyebrow">The story behind the spaces</div>
+        <h1>Built on vision.<br><span>Driven by purpose.</span></h1>
+        <p>
+          Get to know ARCHBUILD — by Faiz & Associates. Our approach brings
+          architectural thinking, practical planning and construction
+          coordination together.
+        </p>
+      </div>
+      <div class="breadcrumb">HOME &nbsp;/&nbsp; <span>ABOUT US</span></div>
+    </section>
+
+    <section class="section story">
+      <div class="story-copy reveal">
+        <div class="label">01 — Our story</div>
+        <h2 class="heading">More than buildings.<br>We shape possibilities.</h2>
+
+        <p>
+          ARCHBUILD — by Faiz & Associates — is built around a simple idea:
+          every successful project starts with a clear understanding of what
+          needs to be created.
+        </p>
+
+        <p>
+          We bring together architectural design, planning, 3D visualization
+          and construction execution to help turn project ideas into considered
+          spaces.
+        </p>
+
+        <p>
+          Our focus is on practical decisions, coordinated work and a thoughtful
+          approach from the early planning stages through execution.
+        </p>
+      </div>
+
+      <div class="story-image reveal">
+        <img
+          src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85"
+          alt="Contemporary architecture and interior design"
+          loading="lazy"
+        >
+      </div>
+    </section>
+
+    <section class="section dark-section">
+      <div class="philosophy-heading reveal">
+        <div class="label">02 — What guides us</div>
+        <h2 class="heading">Our philosophy is simple. Every detail matters.</h2>
+        <p>
+          Good design should look considered, work in real life and respond
+          to the people who use the space.
+        </p>
+      </div>
+
+      <div class="values-grid">
+        <article class="value-card reveal">
+          <span>01</span>
+          <h3>Purposeful Design</h3>
+          <p>We approach design with the intended use, context and requirements in mind.</p>
+        </article>
+
+        <article class="value-card reveal">
+          <span>02</span>
+          <h3>Practical Planning</h3>
+          <p>We value clear coordination and thoughtful preparation before execution.</p>
+        </article>
+
+        <article class="value-card reveal">
+          <span>03</span>
+          <h3>Attention to Detail</h3>
+          <p>We pay attention to the small decisions that shape the overall result.</p>
+        </article>
+
+        <article class="value-card reveal">
+          <span>04</span>
+          <h3>Clear Communication</h3>
+          <p>We believe project discussions should be straightforward and understandable.</p>
+        </article>
+
+        <article class="value-card reveal">
+          <span>05</span>
+          <h3>Connected Execution</h3>
+          <p>Design and construction decisions should support the same project vision.</p>
+        </article>
+
+        <article class="value-card reveal">
+          <span>06</span>
+          <h3>Lasting Thinking</h3>
+          <p>We consider usability, function and the long-term purpose of each space.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section leader">
+      <div class="leader-visual reveal" aria-label="Initial representing Er. Faiz">
+        <div class="leader-initial">F</div>
+      </div>
+
+      <div class="leader-copy reveal">
+        <div class="role">Leadership — Faiz & Associates</div>
+        <h2 class="leader-name">Er. <span>Faiz</span></h2>
+
+        <p>
+          At the heart of Faiz & Associates is a focus on bringing design
+          intent and practical project requirements together.
+        </p>
+
+        <p>
+          Through ARCHBUILD, the aim is to approach each assignment with
+          careful planning, clear coordination and attention to the details
+          that influence the final built space.
+        </p>
+
+        <p>
+          The company profile and project portfolio can grow here with
+          verified professional details, completed work and actual photographs.
+        </p>
+      </div>
+    </section>
+
+    <section class="section approach">
+      <div class="label reveal">03 — How we think</div>
+      <h2 class="heading reveal">A connected approach<br>from idea to execution.</h2>
+
+      <div class="approach-grid">
+        <article class="approach-card reveal">
+          <span>01 / DISCOVER</span>
+          <h3>Understand</h3>
+          <p>Discuss the project brief, site, requirements and intended outcome.</p>
+        </article>
+
+        <article class="approach-card reveal">
+          <span>02 / DESIGN</span>
+          <h3>Develop</h3>
+          <p>Shape the planning and design direction around the project needs.</p>
+        </article>
+
+        <article class="approach-card reveal">
+          <span>03 / COORDINATE</span>
+          <h3>Prepare</h3>
+          <p>Review the details and coordinate the next steps before execution.</p>
+        </article>
+
+        <article class="approach-card reveal">
+          <span>04 / EXECUTE</span>
+          <h3>Build</h3>
+          <p>Move into construction with a clear scope and coordinated approach.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>Let's create something <span>worth building.</span></h2>
+      <p>
+        Have a site, a concept or a project waiting to take shape?
+        Start a conversation with ARCHBUILD.
+      </p>
+      <a href="contact.html" class="btn">Start a Conversation ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html" class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <div class="brand-name">ARCHBUILD</div>
+            <span class="brand-sub">BY FAIZ & ASSOCIATES</span>
+          </div>
+        </a>
+        <p>
+          Architecture, planning, design and construction — bringing
+          thoughtful ideas into the built environment.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="planning.html">Planning & Design</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:archbuild2016@gmail.com">archbuild2016@gmail.com</a>
+        <a href="tel:+919471537238">+91 94715 37238</a>
+        <a href="https://www.instagram.com/archbuild2016/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> ARCHBUILD — By Faiz & Associates.</span>
+      <span>Designed with purpose. Built with precision.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
