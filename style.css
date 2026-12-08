@@ -1,0 +1,368 @@
+/* =========================================
+   ARCHBUILD — FAIZ & ASSOCIATES
+   Global Design Enhancement
+   ========================================= */
+
+:root {
+  --ab-navy: #101b2a;
+  --ab-navy-deep: #0b1420;
+  --ab-gold: #c5a36a;
+  --ab-gold-light: #e1c795;
+  --ab-ivory: #f5f2eb;
+  --ab-white: #ffffff;
+  --ab-muted: #aab2bc;
+  --ab-transition: 350ms cubic-bezier(.2, .75, .25, 1);
+}
+
+/* RESET & BASE */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--ab-ivory);
+  color: var(--ab-navy);
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  transition:
+    color var(--ab-transition),
+    background var(--ab-transition),
+    border-color var(--ab-transition);
+}
+
+button {
+  cursor: pointer;
+}
+
+/* CUSTOM SELECTION */
+
+::selection {
+  background: var(--ab-gold);
+  color: var(--ab-navy-deep);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ab-navy-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ab-gold);
+  border: 2px solid var(--ab-navy-deep);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ab-gold-light);
+}
+
+/* ACCESSIBILITY */
+
+:focus-visible {
+  outline: 2px solid var(--ab-gold);
+  outline-offset: 4px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  border-radius: 2px;
+}
+
+/* IMAGE REFINEMENT */
+
+img {
+  display: block;
+}
+
+.intro-image,
+.project-card img,
+.feature-image {
+  backface-visibility: hidden;
+}
+
+/* BUTTON INTERACTIONS */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgba(255, 255, 255, .13);
+  transform: translateX(-105%);
+  transition: transform 500ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.btn:hover::before {
+  transform: translateX(0);
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+/* NAVIGATION POLISH */
+
+.header {
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+}
+
+.nav a:not(.nav-cta) {
+  position: relative;
+}
+
+.nav a:not(.nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 1px;
+  background: var(--ab-gold);
+  transition: width var(--ab-transition);
+}
+
+.nav a:not(.nav-cta):hover::after {
+  width: 100%;
+}
+
+/* SERVICE CARD DETAILS */
+
+.service-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 0;
+  background: var(--ab-gold);
+  transition: height 450ms ease;
+}
+
+.service-card:hover::before {
+  height: 100%;
+}
+
+.service-card h3 {
+  transition: color var(--ab-transition);
+}
+
+.service-card:hover h3 {
+  color: var(--ab-gold-light);
+}
+
+/* PROJECT IMAGE INTERACTIONS */
+
+.project-card {
+  isolation: isolate;
+}
+
+.project-card img {
+  will-change: transform;
+}
+
+.project-overlay {
+  transition: background 400ms ease;
+}
+
+.project-card:hover .project-overlay {
+  background: linear-gradient(
+    transparent 20%,
+    rgba(8, 17, 28, .92)
+  );
+}
+
+/* MARQUEE */
+
+.marquee {
+  position: relative;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+  will-change: opacity, transform;
+}
+
+.reveal.visible {
+  will-change: auto;
+}
+
+/* FOOTER */
+
+.footer-col a {
+  width: fit-content;
+  position: relative;
+}
+
+.footer-col a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background: var(--ab-gold);
+  transition: width var(--ab-transition);
+}
+
+.footer-col a:hover::after {
+  width: 100%;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .header {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .nav {
+    gap: 17px;
+  }
+
+  .hero-content {
+    width: 85%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  .header {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(16, 27, 42, .16);
+  }
+
+  .nav.open {
+    animation: navReveal 300ms ease both;
+  }
+
+  @keyframes navReveal {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .hero-bg {
+    background-position: 58% center;
+  }
+
+  .service-card:hover {
+    transform: none;
+  }
+
+  .project-card:hover img {
+    transform: none;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: running;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+  .brand-mark {
+    width: 39px;
+    height: 39px;
+  }
+
+  .brand-name {
+    letter-spacing: 3px;
+  }
+
+  .hero {
+    min-height: 680px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .section-title {
+    line-height: 1.15;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
