@@ -4,14 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101b2a">
-  <meta name="description" content="Discover ARCHBUILD by Faiz & Associates, our approach to architecture, planning, design and construction.">
-  <title>About Us | ARCHBUILD — By Faiz & Associates</title>
+  <meta name="description" content="Discover ARCHBUILD by Faiz & Associates: architecture, planning, design and construction.">
+  <title>About Us | ARCHBUILD — By Faiz &amp; Associates</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -21,144 +19,181 @@
       --gold-light: #e1c795;
       --ivory: #f5f2eb;
       --muted: #aab2bc;
+      --body: #6c747d;
+      --line: rgba(255, 255, 255, .16);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
+      overflow-x: hidden;
       background: var(--ivory);
       color: var(--navy);
       font-family: "DM Sans", sans-serif;
-      overflow-x: hidden;
     }
 
-    a { text-decoration: none; color: inherit; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
 
     .announcement {
+      position: relative;
+      z-index: 30;
+      padding: 9px 12px;
       background: var(--gold);
       color: var(--navy);
-      padding: 9px;
       text-align: center;
       font-size: 10px;
+      font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      font-weight: 700;
     }
 
     .header {
       position: absolute;
-      top: 33px;
-      left: 0;
-      width: 100%;
       z-index: 20;
-      padding: 20px 6%;
+      top: 34px;
+      left: 0;
       display: flex;
-      justify-content: space-between;
+      width: 100%;
       align-items: center;
-      color: white;
-      border-bottom: 1px solid rgba(255,255,255,.15);
+      justify-content: space-between;
+      padding: 20px 6%;
+      border-bottom: 1px solid rgba(255, 255, 255, .17);
+      color: #fff;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
 
     .brand-mark {
+      display: grid;
       width: 43px;
       height: 43px;
+      place-items: center;
       border: 1px solid var(--gold);
       color: var(--gold-light);
-      display: grid;
-      place-items: center;
       font-family: "Playfair Display", serif;
       font-size: 24px;
     }
 
     .brand-name {
+      display: block;
       font-family: "Manrope", sans-serif;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: 4px;
     }
 
     .brand-sub {
       display: block;
+      margin-top: 4px;
       color: var(--gold-light);
       font-size: 9px;
       letter-spacing: 2px;
-      margin-top: 4px;
     }
 
-    .nav { display: flex; align-items: center; gap: 27px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
 
-    .nav a { font-size: 12px; color: rgba(255,255,255,.85); }
-    .nav a:hover { color: var(--gold-light); }
+    .nav a {
+      color: rgba(255, 255, 255, .85);
+      font-size: 12px;
+      transition: color .25s ease;
+    }
+
+    .nav a:hover,
+    .nav a[aria-current="page"] {
+      color: var(--gold-light);
+    }
 
     .nav .nav-cta {
+      padding: 13px 17px;
       border: 1px solid var(--gold);
       color: var(--gold-light);
-      padding: 13px 18px;
     }
 
     .menu-toggle {
       display: none;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,.5);
-      color: white;
       width: 44px;
       height: 44px;
-      font-size: 23px;
+      border: 1px solid rgba(255, 255, 255, .5);
+      background: transparent;
+      color: #fff;
       cursor: pointer;
+      font-size: 23px;
     }
 
     .page-hero {
-      min-height: 570px;
       position: relative;
       display: flex;
+      min-height: 570px;
       align-items: center;
-      background: var(--navy);
-      color: white;
       overflow: hidden;
+      background: var(--navy);
+      color: #fff;
     }
 
     .page-hero::before {
-      content: "";
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(8,17,28,.94), rgba(8,17,28,.48)),
-        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center/cover;
+        linear-gradient(90deg, rgba(8, 17, 28, .94), rgba(8, 17, 28, .48)),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center / cover;
+      content: "";
       animation: heroZoom 14s ease-out both;
     }
 
     @keyframes heroZoom {
-      from { transform: scale(1.09); }
+      from { transform: scale(1.08); }
       to { transform: scale(1); }
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
-      padding: 145px 9% 80px;
       max-width: 850px;
+      padding: 145px 9% 80px;
       animation: enter .9s ease both;
     }
 
     @keyframes enter {
-      from { opacity: 0; transform: translateY(25px); }
+      from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .eyebrow {
+      margin-bottom: 25px;
       color: var(--gold-light);
       font-size: 11px;
       letter-spacing: 4px;
       text-transform: uppercase;
-      margin-bottom: 25px;
     }
 
     .hero-content h1 {
       font-family: "Playfair Display", serif;
-      font-weight: 500;
       font-size: clamp(55px, 8vw, 95px);
+      font-weight: 500;
       line-height: 1.05;
     }
 
@@ -169,35 +204,37 @@
 
     .hero-content p {
       max-width: 560px;
-      color: rgba(255,255,255,.74);
-      line-height: 1.9;
-      font-size: 14px;
       margin-top: 25px;
+      color: rgba(255, 255, 255, .76);
+      font-size: 14px;
+      line-height: 1.9;
     }
 
     .breadcrumb {
       position: absolute;
+      z-index: 2;
       bottom: 30px;
       left: 9%;
-      color: rgba(255,255,255,.6);
+      color: rgba(255, 255, 255, .65);
       font-size: 11px;
       letter-spacing: 1px;
-      z-index: 2;
     }
 
-    .breadcrumb span { color: var(--gold-light); }
+    .breadcrumb span {
+      color: var(--gold-light);
+    }
 
     .section {
       padding: 105px 8%;
     }
 
     .label {
+      margin-bottom: 19px;
       color: #a27f49;
       font-size: 11px;
+      font-weight: 700;
       letter-spacing: 3px;
       text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 19px;
     }
 
     .heading {
@@ -210,15 +247,16 @@
     .story {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 75px;
       align-items: center;
+      gap: 75px;
     }
 
-    .story-copy p {
-      color: #6c747d;
+    .story-copy p,
+    .leader-copy p {
+      margin-top: 22px;
+      color: var(--body);
       font-size: 14px;
       line-height: 2;
-      margin-top: 23px;
     }
 
     .story-image {
@@ -226,30 +264,33 @@
     }
 
     .story-image img {
+      display: block;
       width: 100%;
       height: 510px;
       object-fit: cover;
     }
 
     .story-image::after {
-      content: "ARCHBUILD";
       position: absolute;
-      bottom: -30px;
-      right: -20px;
-      color: rgba(197,163,106,.18);
-      font-family: "Manrope", sans-serif;
-      font-weight: 800;
-      font-size: clamp(35px, 5vw, 65px);
-      letter-spacing: 5px;
       z-index: -1;
+      right: -20px;
+      bottom: -30px;
+      color: rgba(197, 163, 106, .18);
+      content: "ARCHBUILD";
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(35px, 5vw, 65px);
+      font-weight: 800;
+      letter-spacing: 5px;
     }
 
     .dark-section {
       background: var(--navy);
-      color: white;
+      color: #fff;
     }
 
-    .dark-section .label { color: var(--gold-light); }
+    .dark-section .label {
+      color: var(--gold-light);
+    }
 
     .philosophy-heading {
       max-width: 750px;
@@ -257,106 +298,99 @@
     }
 
     .philosophy-heading p {
+      max-width: 550px;
+      margin-top: 20px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.9;
-      max-width: 550px;
-      margin-top: 20px;
     }
 
     .values-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid rgba(255,255,255,.17);
-      border-left: 1px solid rgba(255,255,255,.17);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
     }
 
     .value-card {
-      padding: 35px 30px;
       min-height: 220px;
-      border-right: 1px solid rgba(255,255,255,.17);
-      border-bottom: 1px solid rgba(255,255,255,.17);
-      transition: background .35s, transform .35s;
+      padding: 35px 30px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      transition: background .35s ease, transform .35s ease;
     }
 
     .value-card:hover {
-      background: #19283a;
       transform: translateY(-4px);
+      background: #19283a;
     }
 
-    .value-card span {
+    .value-card > span {
       color: var(--gold);
       font-family: "Playfair Display", serif;
       font-size: 20px;
     }
 
     .value-card h3 {
+      margin-top: 30px;
       font-family: "Playfair Display", serif;
       font-size: 25px;
       font-weight: 500;
-      margin-top: 30px;
     }
 
     .value-card p {
+      margin-top: 12px;
       color: var(--muted);
       font-size: 13px;
       line-height: 1.8;
-      margin-top: 12px;
     }
 
     .leader {
       display: grid;
       grid-template-columns: .9fr 1.1fr;
-      gap: 85px;
       align-items: center;
+      gap: 85px;
     }
 
     .leader-visual {
       position: relative;
-      min-height: 510px;
-      background: var(--navy);
       display: flex;
+      min-height: 510px;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      background: var(--navy);
     }
 
     .leader-visual::before {
-      content: "F";
       position: absolute;
+      color: rgba(197, 163, 106, .12);
+      content: "F";
       font-family: "Playfair Display", serif;
       font-size: 380px;
-      color: rgba(197,163,106,.12);
       line-height: 1;
     }
 
     .leader-initial {
       position: relative;
       z-index: 1;
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
+      display: grid;
       width: 145px;
       height: 145px;
-      display: grid;
       place-items: center;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
       font-family: "Playfair Display", serif;
       font-size: 80px;
     }
 
     .leader-copy .role {
+      margin-bottom: 20px;
       color: #a27f49;
-      text-transform: uppercase;
-      letter-spacing: 3px;
       font-size: 11px;
       font-weight: 700;
-      margin-bottom: 20px;
-    }
-
-    .leader-copy p {
-      color: #6c747d;
-      font-size: 14px;
-      line-height: 2;
-      margin-top: 22px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
     }
 
     .leader-name {
@@ -365,7 +399,10 @@
       font-weight: 500;
     }
 
-    .leader-name span { color: #a27f49; font-style: italic; }
+    .leader-name span {
+      color: #a27f49;
+      font-style: italic;
+    }
 
     .approach {
       background: #eae6dc;
@@ -379,43 +416,43 @@
     }
 
     .approach-card {
-      border-top: 1px solid #c5a36a;
       padding-top: 25px;
+      border-top: 1px solid var(--gold);
     }
 
-    .approach-card span {
+    .approach-card > span {
       color: #a27f49;
       font-family: "Playfair Display", serif;
-      font-size: 18px;
+      font-size: 16px;
     }
 
     .approach-card h3 {
+      margin-top: 23px;
       font-family: "Playfair Display", serif;
       font-size: 22px;
       font-weight: 500;
-      margin-top: 23px;
     }
 
     .approach-card p {
+      margin-top: 12px;
       color: #737a80;
       font-size: 13px;
       line-height: 1.8;
-      margin-top: 12px;
     }
 
     .closing {
-      background: var(--navy);
-      color: white;
       padding: 90px 8%;
+      background: var(--navy);
+      color: #fff;
       text-align: center;
     }
 
     .closing h2 {
+      max-width: 850px;
+      margin: auto;
       font-family: "Playfair Display", serif;
       font-size: clamp(38px, 6vw, 68px);
       font-weight: 500;
-      max-width: 850px;
-      margin: auto;
       line-height: 1.2;
     }
 
@@ -425,19 +462,19 @@
     }
 
     .closing p {
+      max-width: 530px;
+      margin: 20px auto 30px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.8;
-      max-width: 530px;
-      margin: 20px auto 30px;
     }
 
     .btn {
       display: inline-flex;
+      min-height: 52px;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      min-height: 52px;
       padding: 15px 23px;
       background: var(--gold);
       color: var(--navy);
@@ -445,18 +482,18 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      transition: .3s ease;
+      transition: background .3s ease, transform .3s ease;
     }
 
     .btn:hover {
-      background: var(--gold-light);
       transform: translateY(-3px);
+      background: var(--gold-light);
     }
 
     footer {
-      background: var(--deep);
-      color: white;
       padding: 60px 8% 25px;
+      background: var(--deep);
+      color: #fff;
     }
 
     .footer-grid {
@@ -467,44 +504,47 @@
     }
 
     .footer-about p {
+      max-width: 340px;
+      margin-top: 20px;
       color: var(--muted);
       font-size: 13px;
       line-height: 1.9;
-      margin-top: 20px;
-      max-width: 340px;
     }
 
     .footer-col h4 {
+      margin-bottom: 20px;
       color: var(--gold-light);
       font-size: 11px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 20px;
     }
 
     .footer-col a {
       display: block;
+      margin: 13px 0;
       color: var(--muted);
       font-size: 13px;
-      margin: 13px 0;
+      overflow-wrap: anywhere;
     }
 
-    .footer-col a:hover { color: var(--gold-light); }
+    .footer-col a:hover {
+      color: var(--gold-light);
+    }
 
     .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,.12);
-      padding-top: 22px;
-      color: #89939e;
-      font-size: 11px;
       display: flex;
       justify-content: space-between;
       gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      color: #89939e;
+      font-size: 11px;
     }
 
     .reveal {
       opacity: 0;
       transform: translateY(28px);
-      transition: .8s ease;
+      transition: opacity .8s ease, transform .8s ease;
     }
 
     .reveal.visible {
@@ -512,99 +552,158 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1000px) {
       .nav { gap: 15px; }
-      .story, .leader { gap: 40px; }
+      .story,
+      .leader { gap: 45px; }
       .approach-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 760px) {
       .header {
         padding: 15px 5%;
+        background: rgba(16, 27, 42, .28);
         backdrop-filter: blur(10px);
-        background: rgba(16,27,42,.2);
       }
 
-      .brand-name { font-size: 17px; }
-      .menu-toggle { display: block; }
+      .brand-name {
+        font-size: 17px;
+        letter-spacing: 3px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
 
       .nav {
-        display: none;
         position: absolute;
         top: 100%;
         left: 0;
+        display: none;
         width: 100%;
-        background: var(--navy);
-        padding: 18px 6% 25px;
-        flex-direction: column;
         align-items: stretch;
+        flex-direction: column;
         gap: 0;
+        padding: 16px 6% 24px;
+        background: var(--navy);
       }
 
-      .nav.open { display: flex; }
-      .nav a { padding: 14px 0; }
-      .nav .nav-cta { text-align: center; margin-top: 10px; }
+      .nav.open {
+        display: flex;
+      }
+
+      .nav a {
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+      }
+
+      .nav .nav-cta {
+        margin-top: 10px;
+        text-align: center;
+      }
 
       .page-hero { min-height: 530px; }
       .hero-content { padding: 140px 7% 90px; }
       .breadcrumb { left: 7%; }
-
       .section { padding: 75px 7%; }
-      .story, .leader { grid-template-columns: 1fr; gap: 45px; }
-      .story-image img { height: 360px; }
-      .leader-visual { min-height: 350px; }
-      .values-grid { grid-template-columns: 1fr; }
-      .value-card { min-height: auto; }
-      .approach-grid { grid-template-columns: 1fr 1fr; }
 
+      .story,
+      .leader {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .story-image img { height: 380px; }
+      .leader-visual { min-height: 370px; }
+      .leader-visual::before { font-size: 290px; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .value-card { min-height: 190px; padding: 28px 22px; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .footer-about { grid-column: 1 / -1; }
-      .footer-bottom { flex-direction: column; }
     }
 
-    @media (max-width: 430px) {
-      .approach-grid, .footer-grid { grid-template-columns: 1fr; }
-      .footer-about { grid-column: auto; }
+    @media (max-width: 520px) {
+      .announcement {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand-name {
+        font-size: 15px;
+        letter-spacing: 2.5px;
+      }
+
+      .brand-sub {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+      }
+
       .hero-content h1 { font-size: 52px; }
+      .values-grid,
+      .approach-grid,
+      .footer-grid { grid-template-columns: 1fr; }
+
+      .value-card { min-height: auto; }
+      .footer-about { grid-column: auto; }
+
+      .footer-bottom {
+        flex-direction: column;
+        line-height: 1.8;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
       }
 
-      .reveal { opacity: 1; transform: none; }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
 
 <body>
-
   <div class="announcement">
-    ARCHITECTURE · PLANNING · DESIGN · CONSTRUCTION
+    Architecture · Planning · Design · Construction
   </div>
 
   <header class="header">
     <a href="index.html" class="brand" aria-label="ARCHBUILD home">
-      <div class="brand-mark">A</div>
-      <div>
-        <div class="brand-name">ARCHBUILD</div>
-        <span class="brand-sub">BY FAIZ & ASSOCIATES</span>
-      </div>
+      <span class="brand-mark">A</span>
+      <span>
+        <span class="brand-name">ARCHBUILD</span>
+        <span class="brand-sub">BY FAIZ &amp; ASSOCIATES</span>
+      </span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="mainNav"
+    >☰</button>
 
-    <nav class="nav" id="mainNav">
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="about.html" aria-current="page">About</a>
       <a href="services.html">Services</a>
       <a href="projects.html">Projects</a>
-      <a href="planning.html">Planning & Design</a>
-      <a href="contact.html" class="nav-cta">Let's Talk ↗</a>
+      <a href="contact.html" class="nav-cta">Let’s Talk ↗</a>
     </nav>
   </header>
 
@@ -614,7 +713,7 @@
         <div class="eyebrow">The story behind the spaces</div>
         <h1>Built on vision.<br><span>Driven by purpose.</span></h1>
         <p>
-          Get to know ARCHBUILD — by Faiz & Associates. Our approach brings
+          Get to know ARCHBUILD — by Faiz &amp; Associates. Our approach brings
           architectural thinking, practical planning and construction
           coordination together.
         </p>
@@ -626,19 +725,16 @@
       <div class="story-copy reveal">
         <div class="label">01 — Our story</div>
         <h2 class="heading">More than buildings.<br>We shape possibilities.</h2>
-
         <p>
-          ARCHBUILD — by Faiz & Associates — is built around a simple idea:
+          ARCHBUILD — by Faiz &amp; Associates — is built around a simple idea:
           every successful project starts with a clear understanding of what
           needs to be created.
         </p>
-
         <p>
           We bring together architectural design, planning, 3D visualization
           and construction execution to help turn project ideas into considered
           spaces.
         </p>
-
         <p>
           Our focus is on practical decisions, coordinated work and a thoughtful
           approach from the early planning stages through execution.
@@ -647,7 +743,7 @@
 
       <div class="story-image reveal">
         <img
-          src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85"
+          src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
           alt="Contemporary architecture and interior design"
           loading="lazy"
         >
@@ -705,24 +801,21 @@
 
     <section class="section leader">
       <div class="leader-visual reveal" aria-label="Initial representing Er. Faiz">
-        <div class="leader-initial">F</div>
+        <span class="leader-initial">F</span>
       </div>
 
       <div class="leader-copy reveal">
-        <div class="role">Leadership — Faiz & Associates</div>
+        <div class="role">Leadership — Faiz &amp; Associates</div>
         <h2 class="leader-name">Er. <span>Faiz</span></h2>
-
         <p>
-          At the heart of Faiz & Associates is a focus on bringing design
+          At the heart of Faiz &amp; Associates is a focus on bringing design
           intent and practical project requirements together.
         </p>
-
         <p>
           Through ARCHBUILD, the aim is to approach each assignment with
           careful planning, clear coordination and attention to the details
           that influence the final built space.
         </p>
-
         <p>
           The company profile and project portfolio can grow here with
           verified professional details, completed work and actual photographs.
@@ -762,7 +855,7 @@
     </section>
 
     <section class="closing">
-      <h2>Let's create something <span>worth building.</span></h2>
+      <h2>Let’s create something <span>worth building.</span></h2>
       <p>
         Have a site, a concept or a project waiting to take shape?
         Start a conversation with ARCHBUILD.
@@ -774,12 +867,12 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-about">
-        <a href="index.html" class="brand">
-          <div class="brand-mark">A</div>
-          <div>
-            <div class="brand-name">ARCHBUILD</div>
-            <span class="brand-sub">BY FAIZ & ASSOCIATES</span>
-          </div>
+        <a href="index.html" class="brand" aria-label="ARCHBUILD home">
+          <span class="brand-mark">A</span>
+          <span>
+            <span class="brand-name">ARCHBUILD</span>
+            <span class="brand-sub">BY FAIZ &amp; ASSOCIATES</span>
+          </span>
         </a>
         <p>
           Architecture, planning, design and construction — bringing
@@ -793,19 +886,20 @@
         <a href="about.html">About Us</a>
         <a href="services.html">Services</a>
         <a href="projects.html">Projects</a>
-        <a href="planning.html">Planning & Design</a>
       </div>
 
       <div class="footer-col">
         <h4>Contact</h4>
         <a href="mailto:archbuild2016@gmail.com">archbuild2016@gmail.com</a>
         <a href="tel:+919471537238">+91 94715 37238</a>
-        <a href="https://www.instagram.com/archbuild2016/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://www.instagram.com/archbuild2016/" target="_blank" rel="noopener noreferrer">
+          Instagram @archbuild2016 ↗
+        </a>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> ARCHBUILD — By Faiz & Associates.</span>
+      <span>© <span id="year"></span> ARCHBUILD — By Faiz &amp; Associates.</span>
       <span>Designed with purpose. Built with precision.</span>
     </div>
   </footer>
@@ -817,11 +911,14 @@
     menuToggle.addEventListener("click", () => {
       const isOpen = mainNav.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
       menuToggle.textContent = isOpen ? "×" : "☰";
     });
 
-    mainNav.querySelectorAll("a").forEach(link => {
+    mainNav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         mainNav.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
@@ -832,8 +929,8 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
           observer.unobserve(entry.target);
@@ -841,11 +938,9 @@
       });
     }, { threshold: 0.12 });
 
-    document.querySelectorAll(".reveal").forEach(element => {
-      observer.observe(element);
+    document.querySelectorAll(".reveal").forEach((element) => {
+      revealObserver.observe(element);
     });
   </script>
-
-  <script src="script.js"></script>
 </body>
 </html>
